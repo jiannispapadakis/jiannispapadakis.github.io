@@ -27,7 +27,7 @@ PROJECTS = [
  ("kasa", "KASA", "'ΚΑΣΑ' for 8 speakers"),
 ]
 E = html.escape
-SITE = "jiannispapadakis.net"
+SITE = "jiannispapadakis.github.io"
 
 def page(path, title, body, depth, extra_class=""):
     root = "../" * depth
@@ -43,6 +43,7 @@ def page(path, title, body, depth, extra_class=""):
 <meta property="og:site_name" content="{SITE}">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="{root}style.css">
+<script src="{root}site.js" defer></script>
 <link rel="icon" type="image/jpeg" href="{root}images/lektikos.jpg">
 <link rel="apple-touch-icon" href="{root}images/lektikos.jpg">
 </head>
@@ -100,7 +101,7 @@ home = f"""
 <li><a href="datsun11RESAMP/index.html">datsun11RESAMP</a></li>
 </ul></nav>
 """
-page("", "jiannispapadakis.net", fix(home, 0), 0, "home")
+page("", "jiannispapadakis.github.io", fix(home, 0), 0, "home")
 # move root index (page("") writes OUT/index.html)
 
 # ---------- link ----------
@@ -110,7 +111,7 @@ b = f"""
 <p class="mono-title">the_stream_of_mimics_as_self-preservation_mode</p>
 {video("olla_via_teaser.mp4", "OLLA/VIA teaser")}
 """
-page("link", "link/ | jiannispapadakis.net", fix(b, 1), 1)
+page("link", "link/ | jiannispapadakis.github.io", fix(b, 1), 1)
 
 # ---------- a masterpiece ----------
 b = f"""
@@ -121,7 +122,7 @@ b = f"""
 {video("Grandma_Lillies_Song.mp4", "Grandma Lillie's Song")}
 <h2>''Memory Hole channel''</h2>
 """
-page("a-masterpiece", "a masterpiece | jiannispapadakis.net", fix(b, 1), 1)
+page("a-masterpiece", "a masterpiece | jiannispapadakis.github.io", fix(b, 1), 1)
 
 # ---------- person ----------
 b = f"""
@@ -138,20 +139,20 @@ b = f"""
 {img("person.jpg", "Jiannis Papadakis", "portrait")}
 </div>
 """
-page("person", "person | jiannispapadakis.net", fix(b, 1), 1)
+page("person", "person | jiannispapadakis.github.io", fix(b, 1), 1)
 
 # ---------- fovos (empty on the original) ----------
-page("fovos", "Fovos | jiannispapadakis.net", fix(video("Fovos.mp4", "Fovos"), 1), 1)
+page("fovos", "Fovos | jiannispapadakis.github.io", fix(video("Fovos.mp4", "Fovos"), 1), 1)
 
 # ---------- werd ----------
-page("werd", "werd/ wed | jiannispapadakis.net", fix('<figure class="werd-fig">' + loopvid("dromokaiteio_kalwdia.mp4", "dromokaiteio, ag.isidoros") + '<figcaption>dromokaiteio, ag.isidoros</figcaption></figure>', 1), 1)
+page("werd", "werd/ wed | jiannispapadakis.github.io", fix('<figure class="werd-fig">' + loopvid("dromokaiteio_kalwdia.mp4", "dromokaiteio, ag.isidoros") + '<figcaption>dromokaiteio, ag.isidoros</figcaption></figure>', 1), 1)
 
 # ---------- caps_un ----------
 capsun = (loopvid("caps_un.mp4", "caps_un") +
  '''
 <blockquote class="quote"><p>"We are not merely those who look at images/ we find ourselves within a symbolic and imaginary realm where the image “looks” at us/ categorizes us/ and incorporates us into mechanisms of desire and recognition"</p><cite>Lacan</cite></blockquote>
 ''' + audio("caps_un.mp3"))
-page("caps_un", "caps_un | jiannispapadakis.net", fix(capsun, 1), 1)
+page("caps_un", "caps_un | jiannispapadakis.github.io", fix(capsun, 1), 1)
 
 # ---------- datsun11RESAMP ----------
 datsun = (img("datsun11RESAMP.jpg", "datsun11RESAMP") +
@@ -167,7 +168,7 @@ datsun = (img("datsun11RESAMP.jpg", "datsun11RESAMP") +
 </ul>
 </div>
 ''' + audio("datsun11RESAMP.mp3"))
-page("datsun11RESAMP", "datsun11RESAMP | jiannispapadakis.net", fix(datsun, 1), 1)
+page("datsun11RESAMP", "datsun11RESAMP | jiannispapadakis.github.io", fix(datsun, 1), 1)
 
 # ---------- projects ----------
 def proj(slug, title_tag, heading, content):
@@ -218,6 +219,15 @@ def grid():
   dlg.innerHTML='<button type="button" class="close" aria-label="Close">&times;</button><video controls playsinline autoplay></video>';
   document.body.appendChild(dlg);
   var big=dlg.querySelector('video');
+  function size(){
+    if(!big.videoWidth) return;
+    var a=big.videoWidth/big.videoHeight;
+    big.style.aspectRatio=a;
+    big.style.height='auto';
+    big.style.width=Math.floor(Math.min(window.innerWidth*0.96, window.innerHeight*0.9*a))+'px';
+  }
+  big.addEventListener('loadedmetadata',size);
+  window.addEventListener('resize',size);
   function close(){big.pause();big.removeAttribute('src');big.load();if(dlg.open)dlg.close();}
   dlg.querySelector('.close').addEventListener('click',close);
   dlg.addEventListener('click',function(e){if(e.target===dlg)close();});
@@ -225,7 +235,7 @@ def grid():
   document.querySelectorAll('.cell .expand').forEach(function(b){
     b.addEventListener('click',function(){
       var v=b.parentNode.querySelector('video');var t=v.currentTime;v.pause();
-      big.src=v.currentTime!==undefined?v.getAttribute('src'):'';
+      big.src=v.getAttribute('src');
       big.addEventListener('loadedmetadata',function f(){big.currentTime=t;big.removeEventListener('loadedmetadata',f);});
       dlg.showModal();big.play&&big.play().catch(function(){});
     });
@@ -273,7 +283,6 @@ proj("it-is-what-it-is", "It is what it is", "It is what it is - 2023",
 
 # ---------- support files ----------
 os.makedirs(os.path.join(OUT, "images"), exist_ok=True)
-open(os.path.join(OUT, "CNAME"), "w").write("jiannispapadakis.net\n")
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
 with open(os.path.join(OUT, "download_images.sh"), "w") as f:
     f.write("#!/usr/bin/env bash\n# Run once on your own computer: downloads the original images from your Wix site.\nset -e\ncd \"$(dirname \"$0\")\"\nmkdir -p images\n")

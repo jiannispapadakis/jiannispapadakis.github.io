@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OLLA/VIA | jiannispapadakis.net</title>
+<title>OLLA/VIA | jiannispapadakis.github.io</title>
 <meta name="description" content="aka OLLA/VIA">
-<meta property="og:title" content="OLLA/VIA | jiannispapadakis.net">
+<meta property="og:title" content="OLLA/VIA | jiannispapadakis.github.io">
 <meta property="og:description" content="aka OLLA/VIA">
-<meta property="og:site_name" content="jiannispapadakis.net">
+<meta property="og:site_name" content="jiannispapadakis.github.io">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
 <link rel="icon" type="image/jpeg" href="../images/lektikos.jpg">
 <link rel="apple-touch-icon" href="../images/lektikos.jpg">
 </head>
@@ -30,6 +31,15 @@
   dlg.innerHTML='<button type="button" class="close" aria-label="Close">&times;</button><video controls playsinline autoplay></video>';
   document.body.appendChild(dlg);
   var big=dlg.querySelector('video');
+  function size(){
+    if(!big.videoWidth) return;
+    var a=big.videoWidth/big.videoHeight;
+    big.style.aspectRatio=a;
+    big.style.height='auto';
+    big.style.width=Math.floor(Math.min(window.innerWidth*0.96, window.innerHeight*0.9*a))+'px';
+  }
+  big.addEventListener('loadedmetadata',size);
+  window.addEventListener('resize',size);
   function close(){big.pause();big.removeAttribute('src');big.load();if(dlg.open)dlg.close();}
   dlg.querySelector('.close').addEventListener('click',close);
   dlg.addEventListener('click',function(e){if(e.target===dlg)close();});
@@ -37,7 +47,7 @@
   document.querySelectorAll('.cell .expand').forEach(function(b){
     b.addEventListener('click',function(){
       var v=b.parentNode.querySelector('video');var t=v.currentTime;v.pause();
-      big.src=v.currentTime!==undefined?v.getAttribute('src'):'';
+      big.src=v.getAttribute('src');
       big.addEventListener('loadedmetadata',function f(){big.currentTime=t;big.removeEventListener('loadedmetadata',f);});
       dlg.showModal();big.play&&big.play().catch(function(){});
     });
@@ -51,6 +61,6 @@
 </ul>
 <p class="kw">DEVELOPED BY DUMASTAR</p>
 </main>
-<footer class="site-foot"><a href="../index.html">jiannispapadakis.net</a></footer>
+<footer class="site-foot"><a href="../index.html">jiannispapadakis.github.io</a></footer>
 </body>
 </html>
