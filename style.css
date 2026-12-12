@@ -60,3 +60,12 @@ dialog.lightbox .close{position:absolute;top:-38px;right:0;background:none;borde
 .small-text .lab{margin:1em 0 .3em;font-weight:700;letter-spacing:.06em}
 .small-text ul{margin:0;padding-left:1.2em}
 video.loopvid{width:auto;max-width:100%;max-height:80vh;margin:24px 0}
+
+/* person page: photo sits under "_av/noise" on phones, as a square thumbnail as wide as that label */
+.idblock{display:grid;grid-template-columns:max-content;justify-content:start}
+.idblock .tag{margin-bottom:0}
+.portrait-sm{display:none}
+@media (max-width:700px){
+  .bio .portrait{display:none}
+  .portrait-sm{display:block;width:0;min-width:100%;aspect-ratio:1/1;object-fit:cover;margin:12px 0 22px}
+}
